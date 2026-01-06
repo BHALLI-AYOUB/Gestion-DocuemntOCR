@@ -1,0 +1,43 @@
+/.phpunit.cache
+/node_modules
+/public/build
+/public/hot
+/public/storage
+/storage/*.key
+/vendor
+.env
+.env.backup
+.env.production
+.phpunit.result.cache
+Homestead.json
+Homestead.yaml
+auth.json
+npm-debug.log
+yarn-error.log
+/.fleet
+/.idea
+/.vscode
+# Dans le dossier de votre 2ème projet
+cd chemin/vers/votre-projet-2
+
+# Créer .gitignore pour Laravel/Node.js
+echo # Laravel > .gitignore
+echo /vendor/ >> .gitignore
+echo /node_modules/ >> .gitignore
+echo /storage/ >> .gitignore
+echo /bootstrap/cache/ >> .gitignore
+echo /.env >> .gitignore
+echo /.env.*.local >> .gitignore
+echo /.idea >> .gitignore
+echo /.vscode >> .gitignore
+echo Homestead.json >> .gitignore
+echo Homestead.yaml >> .gitignore
+echo .phpunit.result.cache >> .gitignore
+echo composer.lock >> .gitignore
+echo package-lock.json >> .gitignore
+echo yarn.lock >> .gitignore
+echo npm-debug.log* >> .gitignore
+echo yarn-debug.log* >> .gitignore
+echo yarn-error.log* >> .gitignore
+echo .DS_Store >> .gitignore
+echo Thumbs.db >> .gitignore
