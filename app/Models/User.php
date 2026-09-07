@@ -49,7 +49,7 @@ class User extends Authenticatable
     
     public function hasDemandes()
     {
-        return $this->demandes()->whereNotIn('status', ['Validé', 'Refusé'])->exists();
+        return $this->demandes()->where('type', 'Demande Congé')->whereNotIn('status', ['Validé', 'Refusé'])->exists();
     }
 
     public function attendances()
@@ -229,7 +229,7 @@ public function isRH($specificId = null){
         $assignedDepartments = $this->assignedDepartments();
         
         if ($assignedDepartments->isNotEmpty()) {
-            return $assignedDepartments;
+            return $assignedDepartments->push($this->service)->filter()->unique()->values();
         }
 
         if ($this->isAchat()) {

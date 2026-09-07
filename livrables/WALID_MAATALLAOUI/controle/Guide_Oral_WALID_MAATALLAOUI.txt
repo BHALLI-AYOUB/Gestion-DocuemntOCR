@@ -1,0 +1,289 @@
+EMSI 
+ÉCOLE MAROCAINE DES SCIENCES DE L’INGÉNIEUR 
+GUIDE D’ORAL ET DE DÉMONSTRATION 
+4ème année • Ingénierie Informatique et Réseaux 
+ALF SAHEL 
+MANAGEMENT 
+Conception et réalisation d’une plateforme de gestion 
+documentaire avec OCR et de gestion administrative 
+Présenté par 
+WALID MAATALLAOUI 
+Année universitaire 2025–2026 
+DOCUMENTS  /  OCR  /  ADMINISTRATION 
+ 
+ 
+
+
+ALF SAHEL MANAGEMENT   /   WALID MAATALLAOUI 
+PFA • EMSI • 2025–2026     |     2 
+Préparer un oral de 12 à 15 minutes 
+Le déroulé proposé représente environ 13 minutes et 15 secondes. Il comprend les explications des 
+écrans ; une démonstration en direct doit remplacer une partie de ces explications pour rester dans 
+le créneau. Les durées sont des repères de répétition, pas des mesures de performance de 
+l’application. 
+Présenter le cadre exact : PFA, quatrième année IIR, EMSI, 2025–2026. Employer WALID 
+MAATALLAOUI pour l’auteur. Aucun nom d’encadrant, de membre du jury ou de campus n’est 
+nécessaire. Ne pas inventer de période de stage ni d’expérience personnelle. 
+Tableau 1 — Répartition indicative de l’oral 
+Partie 
+Diapositives 
+Durée 
+Cadrage 
+1 à 5 
+3 min 30 
+Conception 
+6 à 10 
+4 min 45 
+Interfaces / démonstration 
+11 à 13 
+3 min 10 
+Bilan et conclusion 
+14 à 15 
+1 min 50 
+ 
+Avant de commencer 
+• 
+Tester le serveur et ouvrir les documents fictifs nécessaires. 
+• 
+Préparer les sessions par rôle sans afficher les mots de passe. 
+• 
+Vérifier l’affichage 16:9 et la lisibilité sur le projecteur. 
+• 
+Garder la présentation PDF ouverte comme solution de repli. 
+• 
+Répéter une fois avec un chronomètre et une fois avec les transitions. 
+ 
+ 
+
+
+ALF SAHEL MANAGEMENT   /   WALID MAATALLAOUI 
+PFA • EMSI • 2025–2026     |     3 
+Notes d’orateur — diapositives 1 à 3 
+01. ALF SAHEL MANAGEMENT — 40 s 
+Bonjour. Je vous présente ALF SAHEL MANAGEMENT, une plateforme de gestion documentaire avec 
+OCR et de gestion administrative. Ce travail s’inscrit dans mon Projet de Fin d’Année de quatrième 
+année en Ingénierie Informatique et Réseaux à l’EMSI, pour 2025–2026. Je vais expliquer le besoin, la 
+conception, les parcours réalisés et les vérifications. La démonstration utilise des données fictives 
+et une base SQLite locale. Les résultats seront distingués des améliorations encore nécessaires. 
+02. Un parcours du besoin à la preuve — 30 s 
+La présentation suit quatre étapes. Je commence par le contexte et les objectifs afin de préciser le 
+problème traité. Je présente ensuite les acteurs et les choix de conception, en particulier les droits 
+et le modèle de données. La troisième partie montre les écrans actuels et les parcours. Enfin, je 
+présente les tests et les limites. Cette progression permet de relier chaque résultat à un besoin et à 
+une preuve, sans confondre une capture d’écran avec une validation complète. 
+03. ALF SAHEL : un contexte industriel — 45 s 
+ALF SAHEL est une entreprise d’alimentation animale située à Had Soualem, selon sa présentation 
+officielle. Ce contexte motive un projet qui rassemble des documents et des démarches 
+administratives. Les départements utilisés dans la démonstration servent à illustrer les accès entre 
+services. Je ne les présente pas comme un organigramme officiel ni comme le résultat d’un audit de 
+terrain. L’objectif est de proposer un support applicatif cohérent pour étudier la centralisation 
+documentaire et les parcours RH. 
+ 
+ 
+
+
+ALF SAHEL MANAGEMENT   /   WALID MAATALLAOUI 
+PFA • EMSI • 2025–2026     |     4 
+Notes d’orateur — diapositives 4 à 6 
+04. Retrouver une pièce et suivre une demande — 45 s 
+Le problème comporte trois dimensions. D’abord, retrouver une pièce lorsque l’on ne connaît pas 
+exactement son nom. Ensuite, exploiter le contenu d’un scan, qui est initialement une image. Enfin, 
+suivre des demandes avec plusieurs intervenants. Le projet associe donc une organisation 
+documentaire et des états administratifs. Ces difficultés sont des hypothèses générales de 
+conception ; aucun gain de temps réel n’a été mesuré dans l’entreprise. La question est de 
+construire des parcours utiles, puis de vérifier leur comportement. 
+05. Un périmètre concret et délimité — 50 s 
+Le périmètre comprend trois ensembles. L’espace documentaire organise les fichiers et leurs 
+métadonnées. L’extraction rend leur texte disponible pour la recherche, selon la nature du fichier. 
+Les modules administratifs gèrent plusieurs démarches distinctes. Il est important de ne pas 
+attribuer à tous les modules la même chaîne d’approbation. Le circuit responsable, direction et RH 
+concerne les congés. Le versionnage complet, l’audit exhaustif et les sauvegardes automatisées 
+sont des perspectives, pas des fonctions déjà démontrées. 
+06. Les droits combinent trois critères — 55 s 
+L’accès documentaire combine le profil, les départements accessibles et parfois la propriété du 
+fichier. Pour les profils regroupés par isRH dans le code, les services sont accessibles de façon 
+transversale. Pour les autres utilisateurs, le calcul s’appuie sur les affectations et des règles de repli. 
+L’accès à un département ne signifie donc pas toujours la lecture de tous ses fichiers. Les contrôles 
+sont appliqués côté serveur. Les essais vérifient notamment un utilisateur non connecté et un 
+utilisateur d’un autre département. Une matrice exhaustive reste une amélioration nécessaire. 
+ 
+ 
+
+
+ALF SAHEL MANAGEMENT   /   WALID MAATALLAOUI 
+PFA • EMSI • 2025–2026     |     5 
+Notes d’orateur — diapositives 7 à 9 
+07. Une architecture Laravel MVC — 60 s 
+Le navigateur envoie ses requêtes aux routes Laravel. La session établit l’identité, puis les 
+contrôleurs coordonnent les opérations. Les modèles Eloquent accèdent à SQLite et les vues Blade 
+construisent l’interface. Les fichiers sont stockés sur disque ; l’extraction appelle PDFParser ou 
+Tesseract selon le contenu. Cette séparation permet de comprendre où se trouve chaque 
+responsabilité. La démonstration valide SQLite. La possibilité de configurer MySQL ne constitue pas 
+une preuve de fonctionnement sur MySQL. Les traitements OCR restent synchrones dans le 
+parcours présenté. 
+08. Deux familles de parcours — 45 s 
+Les cas d’utilisation se répartissent entre documents et administration. Le salarié peut consulter 
+son périmètre et créer une demande. Les approbateurs prennent une décision lorsque le parcours 
+les désigne. Les RH disposent d’actions transversales. Le diagramme est volontairement 
+synthétique pour rester lisible à l’oral. Le détail des droits figure dans le rapport. Il ne faut pas 
+interpréter les décisions de congé comme un workflow d’approbation des fichiers : ce dernier n’est 
+pas réalisé dans la plateforme actuelle. 
+09. Un modèle centré sur l’utilisateur — 55 s 
+L’utilisateur est relié aux documents, aux affectations, aux demandes, aux frais et aux présences. 
+UploadedFile porte le nom, le chemin et le texte extrait. Demande porte l’état commun, avec des 
+détails pour les congés ou absences. Attendance relie un utilisateur, une date et un créneau. Deux 
+particularités évitent des erreurs de lecture : les départements documentaires sont des libellés, et 
+certains champs d’approbateur de congé contiennent des matricules malgré leur suffixe id. Les 
+diagrammes détaillés du rapport respectent ces différences. 
+ 
+ 
+
+
+ALF SAHEL MANAGEMENT   /   WALID MAATALLAOUI 
+PFA • EMSI • 2025–2026     |     6 
+Notes d’orateur — diapositives 10 à 12 
+10. Du fichier au texte recherchable — 70 s 
+Le document est importé avec ses métadonnées et son propriétaire. Un PDF possédant déjà du texte 
+est lu par PDFParser. Une image passe par Tesseract. Un PDF scanné nécessite en plus une 
+conversion en images avec des dépendances dédiées. Le résultat est conservé puis utilisé par une 
+recherche SQL de type LIKE. Les PDF de démonstration possèdent un texte préparé : je ne le 
+présente pas comme une mesure OCR. La preuve réelle concerne une image synthétique dont le 
+test reconnaît ALF SAHEL et le montant 1500. Aucun taux général de précision n’est déduit. 
+11. Une entrée claire dans l’application — 60 s 
+Voici les interfaces actuelles de connexion et d’accueil. L’identité visuelle repose sur le bleu nuit, le 
+turquoise et le sable. La connexion utilise le matricule ; aucun mot de passe n’est affiché sur la 
+capture. Le tableau de bord donne accès aux modules et aux documents récents. Les informations 
+appartiennent au jeu fictif. Si la démonstration en direct est disponible, je montre ici la session déjà 
+préparée et l’ouverture du menu. Les nombres affichés reflètent la base locale, qui peut conserver 
+des services antérieurs au jeu de démonstration. 
+12. Consulter la source, exploiter son texte — 65 s 
+Le parcours documentaire part d’un département autorisé. J’ouvre un document, sa fiche et son 
+texte. La recherche peut utiliser une référence présente dans le nom ou dans le texte conservé. Je 
+précise que cette recherche est textuelle et ne comprend pas sémantiquement les documents. Pour 
+une donnée importante, l’utilisateur revient au PDF original et vérifie le résultat. En direct, je limite la 
+démonstration à un document fictif connu et à une recherche simple. Une capture reste disponible 
+si le serveur local ne répond pas. 
+ 
+ 
+
+
+ALF SAHEL MANAGEMENT   /   WALID MAATALLAOUI 
+PFA • EMSI • 2025–2026     |     7 
+Notes d’orateur — diapositives 13 à 15 
+13. Des démarches RH dans le même espace — 65 s 
+Les modules RH complètent l’espace documentaire. Le congé suit une chaîne responsable, 
+direction et RH. Le test vérifie qu’une décision finale trop tôt est refusée et qu’une validation répétée 
+ne débite pas deux fois le solde dans la séquence exécutée. Les permissions d’absence ont leur 
+propre décision RH. Les frais, l’annuaire et les présences sont également accessibles. Les 
+présences sont saisies administrativement : elles ne proviennent pas d’une pointeuse. La validation 
+financière et les règles calendaires méritent encore une recette plus large. 
+14. Des preuves locales, des limites explicites — 65 s 
+La suite de référence contient onze tests et deux cent vingt-trois assertions, dont deux tests 
+d’exemple. Les scénarios métier portent sur les données, la connexion, les accès, une permission, 
+l’OCR et les congés. Un parcours Playwright a aussi été exécuté sur ordinateur et mobile. Ces 
+chiffres décrivent la suite locale, pas une couverture totale. Les limites prioritaires sont le stockage 
+public des pièces, les PDF scannés, certains droits RH et la concurrence. Aucun audit de sécurité 
+complet, test de charge ou gain de productivité n’est annoncé. Cette précision permet d’évaluer 
+honnêtement le travail. 
+15. Une base démontrable, une suite identifiée — 45 s 
+Pour conclure, ALF SAHEL MANAGEMENT propose une base cohérente de gestion documentaire et 
+administrative. Les principales contributions sont l’organisation des parcours, la distinction des 
+méthodes d’extraction, les données reproductibles et les vérifications locales. La prochaine étape 
+consiste à consolider les accès, traiter davantage de documents représentatifs et préparer 
+l’exploitation. Ce projet montre surtout l’importance de relier une fonctionnalité à une preuve et 
+d’expliquer ses limites. Je vous remercie pour votre attention et je suis prêt à répondre à vos 
+questions. 
+ 
+ 
+
+
+ALF SAHEL MANAGEMENT   /   WALID MAATALLAOUI 
+PFA • EMSI • 2025–2026     |     8 
+Démonstration : parcours de 3 minutes 
+Ce parcours remplace les commentaires détaillés des diapositives 11 à 13. Il utilise des données 
+fictives existantes et évite les opérations longues ou dépendantes d’une installation non vérifiée. 
+Tableau 2 — Actions à montrer en direct 
+Temps 
+Action 
+Message à faire passer 
+0:00–0:30 
+Session préparée, accueil et menu 
+Un point d’accès aux documents et 
+aux démarches 
+0:30–1:10 
+Département, liste, fiche et PDF 
+Classement et lien vers la source 
+1:10–1:50 
+Texte OCR et recherche 
+Texte préparé du seeder ≠ mesure 
+OCR 
+1:50–2:30 
+Congés et états 
+Responsable, direction puis RH 
+2:30–3:00 
+Présences ou frais, retour au 
+diaporama 
+Périmètre administratif et limites 
+ 
+Si une action échoue 
+Revenir à la capture correspondante et expliquer le comportement attendu, sans annoncer que 
+l’action vient de réussir. Éviter de modifier la configuration en public. Le test OCR réel peut être 
+décrit à partir du scénario automatisé ; le reconnaître honnêtement vaut mieux qu’une 
+démonstration improvisée sur un scan non vérifié. 
+Pour montrer la chaîne de congé 
+Préparer une demande fictive et des sessions distinctes pour les trois approbateurs. Vérifier les 
+désignations avant l’oral. Une validation finale modifie le solde : employer une base de 
+démonstration réservée à cet usage. Le parcours court peut se limiter à expliquer les états existants. 
+ 
+ 
+
+
+ALF SAHEL MANAGEMENT   /   WALID MAATALLAOUI 
+PFA • EMSI • 2025–2026     |     9 
+Questions probables et réponses précises 
+Pourquoi Laravel ? 
+Le projet utilise son organisation MVC, ses modèles Eloquent, ses sessions et ses vues Blade. Ces 
+composants structurent la réalisation et les tests. Ce choix correspond au code actuel ; il ne repose 
+pas sur une comparaison chiffrée avec d’autres frameworks. 
+Pourquoi SQLite et pas MySQL ? 
+SQLite est la base de la démonstration locale. Une configuration MySQL reste envisageable, mais 
+ses migrations, vues et règles de dates n’ont pas reçu une validation équivalente dans ce projet. 
+OCR ou extraction PDF : quelle différence ? 
+Un PDF textuel fournit déjà des caractères que PDFParser peut lire. Une image nécessite une 
+reconnaissance avec Tesseract. Un PDF scanné nécessite en plus une conversion en images. 
+Quelle précision OCR avez-vous obtenue ? 
+Aucun taux général n’a été mesuré. Le test réel vérifie ALF SAHEL et 1500 sur une image synthétique 
+lisible. Les textes du seeder sont préparés pour la démonstration. 
+Les documents sont-ils totalement sécurisés ? 
+Les routes testées contrôlent les accès, mais le stockage public peut exposer les pièces si une URL 
+directe est publiée. Le passage au stockage privé est prioritaire avant déploiement. 
+La validation est-elle complète ? 
+Non. Onze tests, dont deux exemples, et un parcours navigateur vérifient des scénarios précis. La 
+concurrence, les PDF scannés, certaines règles RH et la charge demandent des essais 
+supplémentaires. 
+ 
+ 
+
+
+ALF SAHEL MANAGEMENT   /   WALID MAATALLAOUI 
+PFA • EMSI • 2025–2026     |     10 
+Dernière répétition et formulations à retenir 
+Les sauvegardes et l’audit sont-ils réalisés ? 
+Ils constituent des perspectives. Les dates de modification et les états métier ne forment pas un 
+journal exhaustif ; l’archivage logique ne remplace pas une sauvegarde. 
+Y a-t-il une validation des documents ? 
+Le circuit à trois niveaux présenté concerne les congés. La plateforme ne possède pas de workflow 
+général de validation documentaire. 
+Les données viennent-elles de salariés réels ? 
+La démonstration utilise des profils et des pièces fictifs. Les dates sont générées relativement à 
+l’exécution du seeder. 
+Quel est le principal apport ? 
+Une plateforme cohérente qui relie documents, extraction et démarches, accompagnée de données 
+reproductibles et de scénarios vérifiables. 
+Vocabulaire conseillé 
+Dire « vérifié dans ce scénario local », « données fictives », « extraction du texte existant », « OCR sur 
+image » et « perspective à réaliser ». Éviter « totalement sécurisé », « précision de 100 % », « gain de 
+productivité prouvé » ou « MySQL validé ». 
+Source de contexte 
+ALF SAHEL, présentation officielle : https://www.alfsahel.com/fr/quisommenous. Les autres 
+constats techniques renvoient au rapport et aux fichiers du dépôt. Consultation : 7 septembre 2026. 

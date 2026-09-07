@@ -1,0 +1,38 @@
+{
+  "originals_unchanged": true,
+  "files": {
+    "Rapport_WALID_MAATALLAOUI.pdf": {
+      "pages": 44,
+      "expected_pages": 44,
+      "no_empty_pages": true,
+      "no_password": true,
+      "no_field_error": true,
+      "sha256": "27358cfb905c8fc0d8c016fb68ee36bccd12fd40fe0499ffd7925a05e2d02c53"
+    },
+    "Presentation_WALID_MAATALLAOUI.pdf": {
+      "pages": 15,
+      "expected_pages": 15,
+      "no_empty_pages": true,
+      "no_password": true,
+      "no_field_error": true,
+      "sha256": "9b5f241f6384f78a557a979b8954b79f0b5901e79d586dc912459246599ee536"
+    },
+    "Guide_Oral_WALID_MAATALLAOUI.pdf": {
+      "pages": 10,
+      "expected_pages": 10,
+      "no_empty_pages": true,
+      "no_password": true,
+      "no_field_error": true,
+      "sha256": "64c9572f4db37377ba49f2a7c92351f9cae34a60687d5c4ba556ea0be78ae959"
+    }
+  },
+  "slide_count": 15,
+  "notes_count": 15,
+  "widescreen": true,
+  "author": "WALID MAATALLAOUI",
+  "editable_diagram_shapes": 166,
+  "word_structured_headings": 40,
+  "word_automatic_fields": true,
+  "no_tax_residue": true,
+  "ppt_text_overflows": []
+}

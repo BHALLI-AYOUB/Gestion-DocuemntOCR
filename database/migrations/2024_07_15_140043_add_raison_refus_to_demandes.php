@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('demandes', function (Blueprint $table) {
-            $table->text('raison_refus')->nullabble();
+            $table->text('raison_refus')->nullable();
         });
     }
 

@@ -1,4 +1,7 @@
 
+import * as XLSX from 'xlsx';
+import FileSaver from 'file-saver';
+
 function exportToExcel() {
    const table = document.getElementById('result-shifts-table');
    const ws = XLSX.utils.table_to_sheet(table);

@@ -48,7 +48,7 @@ class Demandes_conge extends Model
         return $this->findOrFail($demandeId)->approuvé_rh;
     }
     
-    protected function generatePDF($pdfData) {
+    public function generatePDF($pdfData) {
         // Fetch demand data from database based on $id
         // $pdfData = Demande::findOrFail($pdfDataid);
 
@@ -77,6 +77,7 @@ class Demandes_conge extends Model
         $pdfFileName = 'DCg' . "_" . $pdfData['dcinfo']->id ."_". $pdfData['dcinfo']->nom ."_".
                         $pdfData['dcinfo']->prénom . '.pdf';//id de demndecg et nom et prenom
         // Save PDF to storage, relative path
+        \Illuminate\Support\Facades\File::ensureDirectoryExists(storage_path('app/demandes_conge_pdf'));
         $pdfPath = storage_path('app/demandes_conge_pdf/' . $pdfFileName);
         //ENREGISTRAIT LE NOM DANS DB
         $this->where('id','=',$pdfData['dcinfo']->id)->update(['nom_pdf' => $pdfFileName]);

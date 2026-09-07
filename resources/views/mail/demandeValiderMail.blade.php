@@ -51,7 +51,7 @@
             <li><strong>Motif:</strong> {{ $demande['motif'] }}</li>
         </ul> --}}
         <p>Cordialement,</p>
-        <p>SomaSteel, {{ config('app.name') }}</p>
+        <p>{{ config('app.name') }}</p>
     </div>
     <div class="footer">
         <p>Cet email a été envoyé par {{ config('app.name') }}.</p>

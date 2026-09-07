@@ -5,5 +5,5 @@ return [
     'tessdata_path' => env('TESSERACT_DATA', 'C:\Program Files\Tesseract-OCR\tessdata'),
     'temp_directory' => storage_path('app/public/temp_pdf_images'),
     'resolution' => 300,
-    'languages' => ['fra', 'ara'],
+    'languages' => explode(',', env('OCR_LANGUAGES', 'fra')),
 ];

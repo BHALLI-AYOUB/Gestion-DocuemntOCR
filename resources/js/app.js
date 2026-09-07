@@ -2,14 +2,18 @@ import 'datatables.net-dt/css/dataTables.dataTables.css'; // ✅ correct
  // ✅ correct
 import 'datatables.net-dt';
 import 'datatables.net';
-import FileSaver from 'file-saver';
-import * as XLSX from 'xlsx';
+import Swal from 'sweetalert2';
+window.Swal = Swal;
 
 import $ from 'jquery';
+import attachSelect2 from 'select2';
+import 'select2/dist/css/select2.min.css';
 window.$ = $;
 window.jQuery = $;
+attachSelect2(window, $);
 
-import 'bootstrap/dist/js/bootstrap.bundle.min.js';
+import * as bootstrap from 'bootstrap';
+window.bootstrap = bootstrap;
 
 
 $('#offcanvasNavbar').on('show.bs.offcanvas', function () {
@@ -23,7 +27,7 @@ $('#offcanvasNavbar').on('hide.bs.offcanvas', function () {
 var timeoutId;
 
 function showErrorAlert(message) {
-    $('#errorMessage').html(message);
+    $('#errorMessage').text(message);
 
     $('#dynamicErrorAlert').show().addClass('slideInFromRight');
 
@@ -74,10 +78,10 @@ $(document).ready(function () {
     let errorSpan = document.getElementById("errorMessage");
     let successSpan = document.getElementById("successMessage");
 
-    if (errorSpan.textContent.trim()) {
+    if (errorSpan?.textContent.trim()) {
         showErrorAlert(errorSpan.textContent);
     }
-    if (successSpan.textContent.trim()) {
+    if (successSpan?.textContent.trim()) {
         showSuccessAlert(successSpan.textContent);
     }
 

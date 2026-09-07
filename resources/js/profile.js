@@ -1,12 +1,12 @@
 document.addEventListener('DOMContentLoaded', function () {
-    document.getElementById('edit-button').addEventListener('click', function () {
-        document.getElementById('emailSection').classList.add('d-none');
-        document.getElementById('email-form-container').classList.remove('d-none');
+    document.getElementById('edit-button')?.addEventListener('click', function () {
+        document.getElementById('emailSection')?.classList.add('d-none');
+        document.getElementById('email-form-container')?.classList.remove('d-none');
     });
 
-    document.getElementById('cancel-button').addEventListener('click', function () {
-        document.getElementById('email-form-container').classList.add('d-none');
-        document.getElementById('emailSection').classList.remove('d-none');
+    document.getElementById('cancel-button')?.addEventListener('click', function () {
+        document.getElementById('email-form-container')?.classList.add('d-none');
+        document.getElementById('emailSection')?.classList.remove('d-none');
     });
 
         const fileInput = document.getElementById('file');

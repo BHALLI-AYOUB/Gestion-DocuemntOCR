@@ -1,0 +1,12 @@
+Commande exécutée dans le dépôt local : php artisan test --compact
+Date : 7 septembre 2026
+Sortie de la commande relevée pendant la préparation des documents :
+
+  ...........
+
+  Tests:    11 passed (223 assertions)
+  Duration: 107.70s
+
+Portée : SQLite de test et scénarios présents dans tests/Feature/ManagementTest.php,
+avec deux tests d’exemple inclus dans le total. Aucun test ignoré dans cette exécution.
+Cette transcription ne remplace pas le code de la suite ni une couverture exhaustive.

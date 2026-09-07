@@ -18,7 +18,7 @@
             </div>
             <div class="card-body">
                 <div class="row w-100 d-flex justify-content-center mb-3">
-                    <img src="http://127.0.0.1:8000/images/somasteel.jpg" class="custum-file-upload mx-0 px-0">
+                    <img src="{{ asset('images/alf-sahel-mark.svg') }}" class="custum-file-upload mx-0 px-0">
                 </div>
                 <h5 class="row mb-3 ps-2">
                     <div class="col-4 p-0"><strong>Nom Prénom:</strong></div>

@@ -39,11 +39,20 @@ class AnnuaireController extends Controller
         ->select('id', 'nom', 'prénom', 'matricule', 'fonction', 'service AS depart', 'profile_picture')
         ->get();
 
+    $responsables = User::where('type', 'responsable')
+        ->select('matricule', 'nom', 'prénom')
+        ->orderBy('nom')
+        ->get();
+    $directeurs = User::where('type', 'directeur')
+        ->select('matricule', 'nom', 'prénom')
+        ->orderBy('nom')
+        ->get();
+
     return view("annuaire.showDepartment", [
         'employees' => $users,
         'depart' => $depart,
-        'responsables' => DB::table('responsables')->get(),
-        'directeurs' => DB::table('directeurs')->get()
+        'responsables' => $responsables,
+        'directeurs' => $directeurs,
     ]);
 }
 
@@ -59,8 +68,14 @@ class AnnuaireController extends Controller
         //les service a choisir
         $services = DB::table('services')->pluck('nomService');
         //les resp & dir a choisi
-        $responsables = DB::table('responsables')->get();
-        $directeurs = DB::table('directeurs')->get();
+        $responsables = User::where('type', 'responsable')
+            ->select('matricule', 'nom', 'prénom')
+            ->orderBy('nom')
+            ->get();
+        $directeurs = User::where('type', 'directeur')
+            ->select('matricule', 'nom', 'prénom')
+            ->orderBy('nom')
+            ->get();
         $employee->resp_matricule = $employee->responsable_hiarchique;
         $employee->dir_matricule = $employee->directeur;
         $employee->responsable_hiarchique = $responsable ? ($responsable->nom . ' ' . $responsable->prénom) : null;
@@ -192,6 +207,7 @@ class AnnuaireController extends Controller
     }
 public function uploadFile(Request $request, $department)
 {
+    abort_unless(auth()->user()->getAccessibleServices()->contains($department), 403);
     $request->validate([
         'document_files' => 'required|array',
         'document_files.*' => 'file|mimes:pdf,doc,docx,jpg,png|max:5120',

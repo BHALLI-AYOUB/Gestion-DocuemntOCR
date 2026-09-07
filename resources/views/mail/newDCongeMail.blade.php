@@ -44,7 +44,6 @@
 <body>
     <div class="container">
     <div class="d-flex justify-content-center">
-    	//<img src="{{asset("images/logosomasteel.png")}}" class="logomail p-0 m-0" alt />
     </div>
     
         <h2> <u>Nouvelle Demande de Congé</u></h2>
@@ -58,7 +57,7 @@
             <li><strong>Autre:</strong> {{ $mailInfo['Autre'] }}</li>
         </ul>
         <p>Cordialement,</p>
-        <p>SomaSteel, {{ config('app.name') }}</p>
+        <p>{{ config('app.name') }}</p>
     </div>
     <div class="footer">
         <p>Cet email a été envoyé par {{ config('app.name') }}.</p>

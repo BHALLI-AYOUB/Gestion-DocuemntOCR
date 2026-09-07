@@ -1,8 +1,6 @@
 @extends('layouts.app')
 <!-- Bootstrap JS -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
 <!-- SweetAlert2 -->
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 @push('vite')
     @vite(['resources/js/showDepart.js'])
 @endpush
@@ -212,7 +210,7 @@
 
     <div class="row mt-4">
         @php
-            $types = ['Facture', 'BC', 'BR', 'CNSS', 'CV'];
+            $types = $files->pluck('type')->unique()->sort();
             $countByType = $files->groupBy('type')->map->count();
         @endphp
 

@@ -1,0 +1,260 @@
+ALF SAHEL MANAGEMENT  /  PFA • EMSI • 2025–2026
+01
+WALID MAATALLAOUI • Données de démonstration fictives
+ALF SAHEL
+MANAGEMENT
+Conception et réalisation d’une plateforme de gestion 
+documentaire avec OCR et de gestion administrative
+WALID MAATALLAOUI
+Projet de Fin d’Année
+4ème année Ingénierie Informatique et Réseaux
+DOC
+OCR
+RH
+
+
+ALF SAHEL MANAGEMENT  /  PFA • EMSI • 2025–2026
+02
+Un parcours du besoin à la preuve
+WALID MAATALLAOUI • Données de démonstration fictives
+01
+Comprendre
+Contexte, problème et 
+périmètre
+02
+Concevoir
+Acteurs, architecture 
+et données
+03
+Démontrer
+Documents, OCR et 
+fonctions RH
+04
+Évaluer
+Tests, limites et 
+perspectives
+
+
+ALF SAHEL MANAGEMENT  /  PFA • EMSI • 2025–2026
+03
+ALF SAHEL : un contexte industriel
+Source : alfsahel.com/fr/quisommenous • Départements de démonstration illustratifs
+ACTIVITÉ
+Alimentation animale
+Entreprise présentée sur son site 
+officiel
+LIEU
+Had Soualem
+KM 28, Route d’El Jadida, Maroc
+CONTEXTE
+Documents et 
+démarches
+Classement, consultation et suivi 
+interne
+
+
+ALF SAHEL MANAGEMENT  /  PFA • EMSI • 2025–2026
+04
+Retrouver une pièce et suivre une demande
+WALID MAATALLAOUI • Données de démonstration fictives
+01
+Documents dispersés
+Un emplacement et un nom ne 
+suffisent pas toujours
+02
+Scans non 
+recherchables
+Le contenu visible doit devenir du 
+texte exploitable
+03
+Décisions à suivre
+Des rôles et des étapes doivent 
+rester lisibles
+
+
+ALF SAHEL MANAGEMENT  /  PFA • EMSI • 2025–2026
+05
+Un périmètre concret et délimité
+Perspectives : audit exhaustif, sauvegardes automatisées, versionnage et intégrations
+DOCUMENTS
+Classer et consulter
+Départements, fiches, 
+téléchargement et recherche
+OCR
+Extraire du texte
+PDF textuel ou reconnaissance 
+sur image
+ADMINISTRATION
+Suivre les démarches
+Congés, absences, frais, 
+annuaire et présences
+
+
+ALF SAHEL MANAGEMENT  /  PFA • EMSI • 2025–2026
+06
+Les droits combinent trois critères
+WALID MAATALLAOUI • Données de démonstration fictives
+1
+PROFIL
+Rôle applicatif et fonctions 
+transversales
+2
+DÉPARTEMENTS
+Affectations, service et 
+règles de repli
+3
+PROPRIÉTAIRE
+Filtre supplémentaire pour 
+certains profils
+Contrôles côté serveur
+L’accès à un département n’implique pas toujours l’accès à tous ses fichiers.
+
+
+ALF SAHEL MANAGEMENT  /  PFA • EMSI • 2025–2026
+07
+Une architecture Laravel MVC
+WALID MAATALLAOUI • Données de démonstration fictives
+requête
+NAVIGATEUR
+Blade · Bootstrap
+JavaScript
+ROUTES + SESSION
+Authentification et autorisation
+CONTRÔLEURS
+Opérations documentaires et RH
+MODÈLES ELOQUENT
+Relations et requêtes
+EXTRACTION
+PDFParser / Tesseract
+FICHIERS
+Stockage sur disque
+SQLITE
+Base locale
+
+
+ALF SAHEL MANAGEMENT  /  PFA • EMSI • 2025–2026
+08
+Deux familles de parcours
+WALID MAATALLAOUI • Données de démonstration fictives
+droits spécifiques
+SALARIÉ
+Session et périmètre
+APPROBATEURS / RH
+Selon la demande
+DOCUMENTS
+Classer · consulter
+Extraire · rechercher
+DEMANDES
+Créer · suivre
+Congé / absence
+ADMINISTRATION
+Frais · annuaire
+Présences
+DÉCISIONS
+Responsable → direction
+→ RH pour les congés
+
+
+ALF SAHEL MANAGEMENT  /  PFA • EMSI • 2025–2026
+09
+Un modèle centré sur l’utilisateur
+WALID MAATALLAOUI • Données de démonstration fictives
+1 → *
+1 → *
+1 → *
+1 → *
+1 → *
+USER
+Profil · service · matricule
+DOCUMENTS
+UploadedFile
+Texte et métadonnées
+AFFECTATIONS
+DepartmentAssignment
+Département par libellé
+DEMANDES
+Demande
+Congé / absence
+FRAIS
+Dépenses et justificatif
+PRÉSENCES
+Attendance → Shift
+Date et créneau
+
+
+ALF SAHEL MANAGEMENT  /  PFA • EMSI • 2025–2026
+10
+Du fichier au texte recherchable
+OCR vérifié sur image synthétique • PDF scannés : validation complémentaire nécessaire
+Utilisateur
+Laravel / fichiers
+Extraction
+SQLite
+1. Importer et classer
+2. Enregistrer les métadonnées
+3. Demander le traitement
+4. PDF textuel : PDFParser
+Image : Tesseract ; scan PDF : conversion + OCR
+5. Retourner le texte ou une erreur
+6. Conserver texte et date
+7. Afficher ; permettre la recherche
+
+
+ALF SAHEL MANAGEMENT  /  PFA • EMSI • 2025–2026
+11
+Une entrée claire dans l’application
+WALID MAATALLAOUI • Données de démonstration fictives
+Connexion par matricule
+Tableau de bord
+
+
+ALF SAHEL MANAGEMENT  /  PFA • EMSI • 2025–2026
+12
+Consulter la source, exploiter son texte
+WALID MAATALLAOUI • Données de démonstration fictives
+Documents par département
+Texte associé au document
+
+
+ALF SAHEL MANAGEMENT  /  PFA • EMSI • 2025–2026
+13
+Des démarches RH dans le même espace
+WALID MAATALLAOUI • Données de démonstration fictives
+Demandes et décisions
+Présences par créneau
+
+
+ALF SAHEL MANAGEMENT  /  PFA • EMSI • 2025–2026
+14
+Des preuves locales, des limites explicites
+WALID MAATALLAOUI • Données de démonstration fictives
+11
+tests applicatifs¹
+223
+assertions
+1
+parcours navigateur
+VÉRIFIÉ LOCALEMENT
+Connexion et restrictions documentaires
+OCR sur image synthétique
+Congé : ordre et déduction unique testés
+À CONSOLIDER
+Stockage privé et droits RH
+PDF scannés et concurrence
+Audit, sauvegardes et restauration
+¹ Deux tests d’exemple inclus. Aucun gain d’efficacité ni taux OCR général mesuré.
+
+
+ALF SAHEL MANAGEMENT  /  PFA • EMSI • 2025–2026
+15
+WALID MAATALLAOUI • Données de démonstration fictives
+Une base démontrable, une suite identifiée
+ACQUIS
+Documents + OCR + RH
+Parcours réunis, identité cohérente, données 
+reproductibles
+PROCHAINE ÉTAPE
+Sécuriser et consolider
+Stockage privé, droits, OCR asynchrone, audit et 
+sauvegardes
+Merci pour votre attention.  Questions ?

@@ -5,8 +5,8 @@
 @endsection
 
 @section('content')
-<div id="background" style="background: linear-gradient(rgba(15,23,43, .7), rgba(15,23,43, .8)), url({{asset('images/somasteel.jpg')}}) center center/cover;">
-        {{-- <img class="brand" src="../../images/LogoSomasteel.png" alt=""> --}}
+<div id="background" style="background: linear-gradient(rgba(15,23,43, .7), rgba(15,23,43, .8)), url({{asset('images/alf-sahel-mark.svg')}}) center center/cover;">
+        {{-- <img class="brand" src="../../images/alf-sahel-mark.svg" alt=""> --}}
     <form method="POST" action="{{ route('register') }}">
         @csrf
 

@@ -257,78 +257,10 @@
             height: 100px;
         }
     }
-    /* Option 1: Modern Dark Theme */
-.profile-container {
-    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
-    min-height: 100vh;
-    padding: 2rem 0;
-}
-
-.profile-header {
-    background: linear-gradient(135deg, #0f3460 0%, #16537e 100%);
-    padding: 2rem;
-    color: white;
-    position: relative;
-}
-
-/* Option 2: Warm Sunset Theme */
-.profile-container {
-    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
-    min-height: 100vh;
-    padding: 2rem 0;
-}
-
-.profile-header {
-    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
-    padding: 2rem;
-    color: white;
-    position: relative;
-}
-
-/* Option 3: Green Nature Theme */
-.profile-container {
-    background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
-    min-height: 100vh;
-    padding: 2rem 0;
-}
-
-.profile-header {
-    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
-    padding: 2rem;
-    color: white;
-    position: relative;
-}
-
-/* Option 4: Professional Blue Theme */
-.profile-container {
-    background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
-    min-height: 100vh;
-    padding: 2rem 0;
-}
-
-.profile-header {
-    background: linear-gradient(135deg, #1976d2 0%, #1565c0 100%);
-    padding: 2rem;
-    color: white;
-    position: relative;
-}
-
-/* Option 5: Solid Color - Simple and Clean */
-.profile-container {
-    background: #f8fafc;
-    min-height: 100vh;
-    padding: 2rem 0;
-}
-
-.profile-header {
-    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
-    padding: 2rem;
-    color: white;
-    position: relative;
-}
 </style>
 
-<section class="profile-container">
+@include('partials.dashboard')
+<section class="profile-container" id="mon-profil">
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-12 col-lg-10">
@@ -489,13 +421,14 @@
                 <h5 class="modal-title" id="changePasswordModalLabel">Changer le mot de passe</h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <form id="changePasswordForm" action="{{ route('annuaire.employee.changePassword', auth()->user()->id) }}" method="POST" class="needs-validation" novalidate>
+            <form id="changePasswordForm" action="{{ route('home.password') }}" method="POST" class="needs-validation" novalidate>
                 @csrf
                 @method('PUT')
                 <div class="modal-body">
+                    <div class="mb-3"><label for="currentPassword" class="form-label">Mot de passe actuel</label><input type="password" class="form-control" id="currentPassword" name="current_password" autocomplete="current-password" required></div>
                     <div class="mb-3 input-group">
                         <div class="form-floating flex-grow-1">
-                            <input type="password" class="form-control modern-input" id="newPassword" name="new_password" value="{{ old('new_password') }}" placeholder="Nouveau mot de passe" required minlength="8">
+                            <input type="password" class="form-control modern-input" id="newPassword" name="new_password"  placeholder="Nouveau mot de passe" required minlength="8">
                             <label for="newPassword">Nouveau mot de passe</label>
                             <div class="invalid-feedback">Le mot de passe est requis et doit contenir au moins 8 caractères.</div>
                         </div>
@@ -504,7 +437,7 @@
                         </button>
                     </div>
                     <div class="mb-3 form-floating">
-                        <input type="password" class="form-control modern-input" id="confirmPassword" name="confirm_new_password" value="{{ old('confirm_new_password') }}" placeholder="Confirmation du mot de passe" required minlength="8">
+                        <input type="password" class="form-control modern-input" id="confirmPassword" name="confirm_new_password" autocomplete="new-password" placeholder="Confirmation du mot de passe" required minlength="8">
                         <label for="confirmPassword">Confirmation du mot de passe</label>
                         <div class="invalid-feedback">La confirmation du mot de passe est incorrecte.</div>
                     </div>

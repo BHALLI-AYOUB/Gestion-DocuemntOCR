@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Storage;
 use Dompdf\Dompdf;
 use Dompdf\Options;
 use Illuminate\Support\Facades\Auth;
-use Barryvdh\DomPDF\Facade as PDF;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class NotefraisController extends Controller
 {
@@ -163,11 +163,12 @@ class NotefraisController extends Controller
             'Hebergement' => 'nullable|string',
             'repas' => 'nullable|string',
             'Justificatif' => 'nullable|string',
-            'pice' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'pice' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
         ]);
 
         // Ajouter l'ID de l'utilisateur actuel à $validatedData
         $validatedData['user_id'] = Auth::user()->id;
+        foreach (['Hebergement', 'repas', 'Justificatif'] as $field) { $validatedData[$field] = $validatedData[$field] ?? ''; }
 
         // Traitement de l'upload de fichier s'il y en a un
         if ($request->file('pice')) {
@@ -183,6 +184,12 @@ class NotefraisController extends Controller
         // Redirection avec un message de succès
         return redirect()->route('notedefrais.index')->with('success', 'Note de frais ajoutée avec succès.');
     }
+    public function downloadPdf()
+    {
+        $notes = Frais::where('user_id', auth()->id())->latest()->get();
+        return Pdf::loadView('pdf.frais', compact('notes'))->download('notes-de-frais.pdf');
+    }
+
     public function generatePDF(Request $request)
     {
         // Vérifiez si le contenu est reçu correctement
@@ -204,7 +211,7 @@ class NotefraisController extends Controller
 
     public function destroy($id)
 {
-    $note = Frais::findOrFail($id);
+    $note = Frais::where('user_id', auth()->id())->findOrFail($id);
     $note->delete();
 
     return redirect()->route('notedefrais.index')->with('success', 'Note de frais supprimée avec succès.');

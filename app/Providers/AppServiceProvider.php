@@ -34,7 +34,7 @@ class AppServiceProvider extends ServiceProvider
 
             // Calculate the difference in days
             $diffInDays = strtotime($end_date) - strtotime($start_date);
-            $diffInDays = round($diffInDays / (60 * 60 * 24));
+            $diffInDays = round($diffInDays / (60 * 60 * 24)) + 1;
 
             // Compare the difference with the solde_conge
             // @dd($diffInDays, $solde_conge);

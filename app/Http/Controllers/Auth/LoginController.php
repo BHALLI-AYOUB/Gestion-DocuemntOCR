@@ -32,27 +32,6 @@ class LoginController extends Controller
         return 'matricule';
     }
 
-    // Handle the login request
-    public function authenticate(Request $request)
-    {
-        $request->validate([
-            'matricule' => 'required|string|max:40',
-            'password' => 'required|string|min:6',
-        ]);
-        $credentials = $request->only('matricule', 'password');
-
-        if (Auth::attempt($credentials)) {
-            // Authentication passed...
-           return redirect()->intended('/files')->with('succes', 'Vous êtes connecté avec succès.');
-
-        }
-
-        return back()->withErrors(['matricule' => 'Matricule ou Mot the pass incorrect!']);
-    }
-       protected function redirectTo()
-    {
-        return '/files'; // <- ici tu choisis la route de destination après login
-    }
     /**
      * Create a new controller instance.
      *

@@ -30,10 +30,11 @@ class DemandesCongeController extends Controller
     public function store(){
         // @dd($date);
         $demandeCongeForm = request();
+        abort_unless((string) $demandeCongeForm->matricule === (string) auth()->user()->matricule, 403);
 
         $demandeCongeForm->validate([
             'matricule' => 'required|numeric|has_demande',
-            'date_debut' => 'required|date',
+            'date_debut' => 'required|date|after_or_equal:today',
             'date_fin' => 'required|date|after_or_equal:date_debut|sufficient_conge',
             'motif' => 'required|max:255',
         	'Autre' => 'nullable|string|max:255',
@@ -97,10 +98,22 @@ class DemandesCongeController extends Controller
     public function update($demandeCg_id){
         $formDecision = request();
         
-        $demandeCgAdeside = Demandes_conge::find($demandeCg_id);
+        $demandeCgAdeside = Demandes_conge::findOrFail($demandeCg_id);
         $user = auth()->user();
         $demande = $demandeCgAdeside->demande;
         $demandeOwner = $demande->user;
+        abort_if(in_array($demande->status, ['Validé', 'Refusé']), 409, 'Cette demande est déjà traitée.');
+        abort_if($demandeOwner->id === $user->id, 403);
+        $canDecide = ($user->isResponsable() && (string) $demandeCgAdeside->to_responsable_id === (string) $user->matricule)
+            || ($user->isDirecteur() && (string) $demandeCgAdeside->to_directeur_id === (string) $user->matricule
+                && ($demandeCgAdeside->approuvé_responsable || $demandeOwner->isResponsable() || $demandeOwner->isRH()))
+            || ($user->isRH() && ($demandeCgAdeside->approuvé_directeur || $demandeOwner->isDirecteur()));
+        abort_unless($canDecide, 403);
+        $formDecision->validate([
+            'accepted' => 'nullable|in:1',
+            'refused' => 'nullable|in:Refusé',
+        ]);
+        abort_unless($formDecision->filled('accepted') xor $formDecision->filled('refused'), 422);
 
         // @dd($formDecision->all());
         if($demandeCgAdeside && $formDecision->accepted){
@@ -150,7 +163,7 @@ class DemandesCongeController extends Controller
                             'dPrénom' => $directeur[0]->prénom ?? null,
                         ];
                 // Debug to ensure it works
-                $demandeCgAdeside::generatePDF($pdfData);
+                $demandeCgAdeside->generatePDF($pdfData);
                 // dd($demandeOwner->email);
                 // $demandeOwner = User::find($demandeOwner->id)->first();
                 //ddemande owner

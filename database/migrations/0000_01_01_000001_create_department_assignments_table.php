@@ -24,8 +24,8 @@ return new class extends Migration
             $table->index('department_name');
             
             // Contraintes de clés étrangères
-            $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
-            $table->foreign('assigned_by')->references('id')->on('users')->onDelete('cascade');
+
+
         });
     }
 

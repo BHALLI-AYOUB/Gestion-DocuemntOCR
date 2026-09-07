@@ -1,0 +1,70 @@
+[
+  {
+    "text": "Aller au contenu",
+    "href": "http://127.0.0.1:8000/files/department/administration_RH#main-content"
+  },
+  {
+    "text": "ALF SAHEL\nMANAGEMENT",
+    "href": "http://127.0.0.1:8000/home"
+  },
+  {
+    "text": "Vue d’ensemble",
+    "href": "http://127.0.0.1:8000/home"
+  },
+  {
+    "text": "Documents",
+    "href": "http://127.0.0.1:8000/files"
+  },
+  {
+    "text": "Mes demandes",
+    "href": "http://127.0.0.1:8000/demandes"
+  },
+  {
+    "text": "Mon profil",
+    "href": "http://127.0.0.1:8000/home#mon-profil"
+  },
+  {
+    "text": "",
+    "href": "http://127.0.0.1:8000/home"
+  },
+  {
+    "text": "",
+    "href": "http://127.0.0.1:8000/files"
+  },
+  {
+    "text": "",
+    "href": "http://127.0.0.1:8000/demandes"
+  },
+  {
+    "text": "",
+    "href": "http://127.0.0.1:8000/Permissions_Absence"
+  },
+  {
+    "text": "",
+    "href": "http://127.0.0.1:8000/notedefrais"
+  },
+  {
+    "text": "",
+    "href": "http://127.0.0.1:8000/Annuaire"
+  },
+  {
+    "text": "",
+    "href": "http://127.0.0.1:8000/AbsDeclaration"
+  },
+  {
+    "text": " ",
+    "href": "http://127.0.0.1:8000/files"
+  },
+  {
+    "text": "Bon de commande\n\n1 fichier(s)",
+    "href": "http://127.0.0.1:8000/files/fichiers/types/Bon%20de%20commande?department=administration_RH"
+  },
+  {
+    "text": "Facture\n\n1 fichier(s)",
+    "href": "http://127.0.0.1:8000/files/fichiers/types/Facture?department=administration_RH"
+  },
+  {
+    "text": "Rapport\n\n1 fichier(s)",
+    "href": "http://127.0.0.1:8000/files/fichiers/types/Rapport?department=administration_RH"
+  }
+]

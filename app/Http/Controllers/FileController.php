@@ -22,130 +22,41 @@ class FileController extends Controller
     public function index()
     {
         $user = auth()->user();
-
-        // Récupérer tous les services et utilisateurs pour le modal (seulement pour RH)
-        $allServices = collect();
-        $allUsers = collect();
-        
-        if ($user->isRh()) {
-            $allServices = Service::whereNotNull('nomService')
-                ->where('nomService', '!=', '')
-                ->orderBy('nomService', 'asc')
-                ->get();
-                
-            $allUsers = User::orderBy('nom', 'asc')
-                ->orderBy('prénom', 'asc')
-                ->get();
-        }
-
-        if ($user->isRh()) {
-            // RH sees all departments
-            $departments = DB::table('services')
-                ->where('nomService', '!=', '')
-                ->whereNotNull('nomService')
-                ->orderBy('nomService', 'asc')
-                ->pluck('nomService');
-
-            return view('files.index', compact('departments', 'allServices', 'allUsers'));
-        }
-
-        if ($user->isResponsable()) {
-            // Responsable sees only their allowed departments
-            $allowedDepartments = ['administration_RH', 'Comptabiliter','Achat',];
-            
-            $departments = DB::table('services')
-                ->whereIn('nomService', $allowedDepartments)
-                ->orderBy('nomService', 'asc')
-                ->pluck('nomService');
-                
-            return view('files.index', compact('departments', 'allServices', 'allUsers'));
-        }
-
-        if ($user->isAchat()) {
-            $allowedDepartments = ['achat'];
-            
-            $departments = DB::table('services')
-                ->whereIn('nomService', $allowedDepartments)
-                ->orderBy('nomService', 'asc')
-                ->pluck('nomService');
-                
-            return view('files.index', compact('departments', 'allServices', 'allUsers'));
-        }
-
-        if ($user->isQuality()) {
-            // Quality sees their department and controle_qualite
-            $allowedDepartments = [$user->service, 'controle_qualite'];
-            
-            $departments = DB::table('services')
-                ->whereIn('nomService', $allowedDepartments)
-                ->orderBy('nomService', 'asc')
-                ->pluck('nomService');
-                
-            return view('files.index', compact('departments', 'allServices', 'allUsers'));
-        }
-
-        if ($user->isFinance()) {
-            // Finance sees their department, comptabilite, and budget
-            $allowedDepartments = [$user->service, 'Comptabiliter', 'budget'];
-            
-            $departments = DB::table('services')
-                ->whereIn('nomService', $allowedDepartments)
-                ->orderBy('nomService', 'asc')
-                ->pluck('nomService');
-                
-            return view('files.index', compact('departments', 'allServices', 'allUsers'));
-        }
-
-        if ($user->isCommande()) {
-            // Commande department specific access
-            $allowedDepartments = [$user->service, 'achat', 'logistique'];
-            
-            $departments = DB::table('services')
-                ->whereIn('nomService', $allowedDepartments)
-                ->orderBy('nomService', 'asc')
-                ->pluck('nomService');
-                
-            return view('files.index', compact('departments', 'allServices', 'allUsers'));
-        }
-
-        if ($user->isComptabilite()) {
-            // Comptabilite department specific access
-            $allowedDepartments = [$user->service, 'finance', 'budget'];
-            
-            $departments = DB::table('services')
-                ->whereIn('nomService', $allowedDepartments)
-                ->orderBy('nomService', 'asc')
-                ->pluck('nomService');
-                
-            return view('files.index', compact('departments', 'allServices', 'allUsers'));
-        }
-
-        if ($user->isLogistique()) {
-            // Logistique department specific access
-            $allowedDepartments = [$user->service, 'achat', 'commandes'];
-            
-            $departments = DB::table('services')
-                ->whereIn('nomService', $allowedDepartments)
-                ->orderBy('nomService', 'asc')
-                ->pluck('nomService');
-                
-            return view('files.index', compact('departments', 'allServices', 'allUsers'));
-        }
-
-        if ($user->isSystemInformatique()) {
-            // System Informatique sees all departments
-            $departments = DB::table('services')
-                ->where('nomService', '!=', '')
-                ->whereNotNull('nomService')
-                ->orderBy('nomService', 'asc')
-                ->pluck('nomService');
-
-            return view('files.index', compact('departments', 'allServices', 'allUsers'));
-        }
-
-        // Default for other users - redirect to their own department
-        return redirect()->route('files.department', ['department' => str_replace(' ', '_', $user->service)]);
+        $departments = $user->getAccessibleServices()->sort()->values();
+        $allServices = $user->isRH() ? Service::orderBy('nomService')->get() : collect();
+        $allUsers = $user->isRH() ? User::orderBy('nom')->get() : collect();
+        return view('files.index', compact('departments', 'allServices', 'allUsers'));
     }
+
+    private function ensureFileAccess(UploadedFile $file): void
+    {
+        $user = auth()->user();
+        abort_unless($user->getAccessibleServices()->contains($file->department)
+            && ($user->canSeeAllFiles() || $file->user_id === $user->id), 403);
+    }
+
+    private function accessibleFiles()
+    {
+        $user = auth()->user();
+        return UploadedFile::whereIn('department', $user->getAccessibleServices())
+            ->when(!$user->canSeeAllFiles(), fn ($query) => $query->where('user_id', $user->id));
+    }
+
+    public function showDepartmentType($department, $type)
+    {
+        abort_unless(auth()->user()->getAccessibleServices()->contains($department), 403);
+        request()->merge(['department' => $department]);
+        return $this->showByType($type);
+    }
+
+    public function showDepartmentUsers($department)
+    {
+        abort_unless(auth()->user()->getAccessibleServices()->contains($department), 403);
+        $assignments = DepartmentAssignment::where('department_name', $department)->with(['user', 'assignedBy'])->get();
+        $serviceUsers = User::where('service', $department)->get();
+        return view('files.department-users', compact('department', 'assignments', 'serviceUsers'));
+    }
+
     public function createDepartment(Request $request)
 {
     $request->validate([
@@ -291,6 +202,7 @@ private function assignDepartmentToUsers($departmentId, $userIds)
 }
 public function getUsersByDepartment($department)
 {
+    abort_unless(auth()->user()->getAccessibleServices()->contains($department), 403);
     $users = User::where('service', $department)
                 ->orderBy('nom')
                 ->get(['id', 'nom', 'prénom', 'email', 'fonction']);
@@ -377,6 +289,7 @@ public function storeDepart(Request $request)
      */
     public function getDepartmentUsers($department)
     {
+    abort_unless(auth()->user()->getAccessibleServices()->contains($department), 403);
         $user = auth()->user();
         
         // Vérifier les permissions
@@ -435,6 +348,7 @@ public function storeDepart(Request $request)
      */
     public function getDepartmentUsersCount($department)
     {
+    abort_unless(auth()->user()->getAccessibleServices()->contains($department), 403);
         try {
             // Compter les utilisateurs du service
             $serviceUsersCount = User::where('service', $department)->count();
@@ -508,18 +422,21 @@ public function getAllowedDepartments()
     // Détail d'un fichier
     public function showFile(UploadedFile $file)
     {
+        $this->ensureFileAccess($file);
         return view('files.showFile', compact('file'));
     }
 
     // Formulaire d'édition
     public function edit(UploadedFile $file)
     {
+        $this->ensureFileAccess($file);
         return view('files.editFile', compact('file'));
     }
 
     // Mise à jour du fichier
     public function update(Request $request, UploadedFile $file)
     {
+        $this->ensureFileAccess($file);
         $request->validate([
             'description' => 'nullable|string|max:255',
             'type' => 'required|string'
@@ -534,6 +451,7 @@ public function getAllowedDepartments()
     // Soft delete
   public function destroy(UploadedFile $file)
     {
+        $this->ensureFileAccess($file);
         $file->delete();
         return back()->with('success', 'Fichier archivé avec succès.');
     }
@@ -542,6 +460,7 @@ public function getAllowedDepartments()
     public function restore($id)
     {
         $file = UploadedFile::withTrashed()->findOrFail($id);
+        $this->ensureFileAccess($file);
 
         if ($file->trashed()) {
             $file->restore();
@@ -554,16 +473,7 @@ public function getAllowedDepartments()
 
 public function downloadPdf($type)
 {
-    if (auth()->user()->isRh()) {
-        $files = UploadedFile::withTrashed()
-            ->where('type', $type)
-            ->get();
-    } else {
-        $files = UploadedFile::withTrashed()
-            ->where('type', $type)
-            ->where('user_id', auth()->id())
-            ->get();
-    }
+    $files = $this->accessibleFiles()->where('type', $type)->get();
 
     $pdf = Pdf::loadView('files.pdf', [
         'type' => $type,
@@ -576,7 +486,8 @@ public function downloadPdf($type)
 public function viewSingle($id)
 {
     $file = UploadedFile::findOrFail($id);
-    $path = storage_path('app/public/' . $file->path);
+    $this->ensureFileAccess($file);
+    $path = Storage::disk('public')->path($file->path);
     
     return response()->file($path);
 }
@@ -584,7 +495,8 @@ public function viewSingle($id)
 public function downloadSingle($id)
 {
     $file = UploadedFile::findOrFail($id);
-    $path = storage_path('app/public/' . $file->path);
+    $this->ensureFileAccess($file);
+    $path = Storage::disk('public')->path($file->path);
     
     return response()->download($path, $file->original_name);
 }
@@ -592,7 +504,7 @@ public function downloadSingle($id)
  public function downloadZip($type)
 {
     $user = auth()->user();
-    $zipFileName = "fichiers_{$type}_".now()->format('Ymd_His').'.zip';
+    $zipFileName = "fichiers_".\Illuminate\Support\Str::slug($type)."_".\Illuminate\Support\Str::uuid().".zip";
     $zipPath = storage_path('app/public/temp/'.$zipFileName);
     
     // Créer le répertoire temp s'il n'existe pas
@@ -602,14 +514,10 @@ public function downloadSingle($id)
 
     $zip = new \ZipArchive();
     if ($zip->open($zipPath, \ZipArchive::CREATE) === TRUE) {
-        $files = UploadedFile::where('type', $type)
-                 ->when(!$user->isRH(), function($query) use ($user) {
-                     return $query->where('user_id', $user->id);
-                 })
-                 ->get();
-        
+        $files = $this->accessibleFiles()->where('type', $type)->get();
+
         foreach ($files as $file) {
-            $filePath = storage_path('app/public/'.$file->path);
+            $filePath = Storage::disk('public')->path($file->path);
             if (file_exists($filePath)) {
                 $zip->addFile($filePath, $file->original_name);
             }
@@ -626,9 +534,10 @@ public function downloadSingle($id)
 
  public function ocrFile(UploadedFile $file, Request $request)
     {
+        $this->ensureFileAccess($file);
         if ($request->isMethod('post')) {
             try {
-                $filePath = storage_path('app/public/' . $file->path);
+                $filePath = Storage::disk('public')->path($file->path);
                 $fileExtension = strtolower(pathinfo($file->path, PATHINFO_EXTENSION));
                 
                 if ($fileExtension === 'pdf') {
@@ -677,7 +586,7 @@ private function convertPdfToImages($pdfPath)
         
         foreach ($imagick as $i => $page) {
             $page->setImageFormat('png');
-            $imagePath = $outputDir . '/page_' . ($i + 1) . '.png';
+            $imagePath = $outputDir . '/'.\Illuminate\Support\Str::uuid().'_page_' . ($i + 1) . '.png';
             $page->writeImage($imagePath);
             $imagePaths[] = $imagePath;
         }
@@ -733,30 +642,12 @@ private function convertPdfToImages($pdfPath)
 
     private function cleanOcrText($text)
     {
-        // Correction des caractères mal reconnus
-        $replacements = [
-            '/\!/' => 'i',
-            '/ï/' => 'i',
-            '/E+/' => 'E',
-            '/\b(\w)\s+(\w)\b/' => '$1$2'  // Joint les mots séparés
-        ];
-        
-        foreach ($replacements as $pattern => $replacement) {
-            $text = preg_replace($pattern, $replacement, $text);
-        }
-        
-        // Nettoyage des espaces
-        $text = preg_replace('/\s+/', ' ', $text);
-        $text = preg_replace('/(\n\s*){2,}/', "\n\n", $text);
-        
-        // Structuration des diagrammes UML
-        if (preg_match('/diagram/i', $text)) {
-            $text = $this->formatUmlText($text);
-        }
-        
-        return trim($text);
+        // Normalize whitespace without changing document words, punctuation or numbers.
+        $text = str_replace(["\r\n", "\r"], "\n", $text);
+        $text = preg_replace('/[^\\S\\n]+/u', ' ', $text);
+        return trim(preg_replace('/\\n{3,}/', "\n\n", $text));
     }
-    
+
     private function formatUmlText($text)
     {
         // Détection des acteurs
@@ -794,9 +685,9 @@ EOT;
         try {
             $tempImagePath = $this->preprocessImageWithGD($imagePath);
             $text = (new TesseractOCR($tempImagePath))
-                ->executable('C:\Program Files\Tesseract-OCR\tesseract.exe')
-                ->tessdataDir('C:\Program Files\Tesseract-OCR\tessdata')
-                ->lang('fra+ara')
+                ->executable(config('pdfocr.tesseract_path'))
+                ->tessdataDir(config('pdfocr.tessdata_path'))
+                ->lang(...config('pdfocr.languages'))
                 ->psm(6)
                 ->run();
             
@@ -817,7 +708,7 @@ EOT;
         }
 
         // Créer un nom de fichier temporaire
-        $tempPath = storage_path('app/public/temp_ocr_' . time() . '.png');
+        $tempPath = storage_path('app/public/temp_ocr_' . \Illuminate\Support\Str::uuid() . '.png');
         
         // Détecter le type d'image avec vérification d'erreur
         $imageInfo = @getimagesize($imagePath);
@@ -886,14 +777,20 @@ EOT;
         throw new \Exception("Erreur de traitement d'image: " . $e->getMessage());
     }
 }
-private function processPdf($pdfPath) {
-    try {
-        $parser = new Parser();
-        $pdf = $parser->parseFile($pdfPath);
-        $text = $pdf->getText();
+private function processPdf($pdfPath)
+{
+    $text = (new Parser())->parseFile($pdfPath)->getText();
+    if (trim($text) !== '') {
         return $this->cleanOcrText($text);
-    } catch (\Exception $e) {
-        throw new \Exception("PDF parsing failed: " . $e->getMessage());
+    }
+
+    $images = $this->convertPdfToImages($pdfPath);
+    try {
+        return implode("\n\n", array_map(fn ($path) => $this->processImage($path), $images));
+    } finally {
+        foreach ($images as $image) {
+            if (is_file($image)) { unlink($image); }
+        }
     }
 }
 public function storeScanned(Request $request, $department)
@@ -936,7 +833,7 @@ public function searchInFiles(Request $request, $department = null)
 
     if (!empty($searchTerm) && strlen($searchTerm) >= 3) {
         try {
-            $query = UploadedFile::query();
+            $query = $this->accessibleFiles();
             
             if ($department && $department !== 'all') {
                 $query->where('department', $department);
@@ -969,7 +866,7 @@ public function searchInFiles(Request $request, $department = null)
                     'match_type' => $matchType,
                     'excerpt' => $excerpt,
                     'created_at' => $file->created_at->format('d/m/Y H:i'),
-                    'file_url' => asset('storage/' . $file->path),
+                    'file_url' => route('files.viewSingle', $file->id),
                     'has_ocr' => !empty($file->ocr_text)
                 ];
             }
@@ -1011,9 +908,10 @@ private function getExcerpt($text, $searchTerm, $contextLength = 100)
 
 public function processOcrForFile($fileId)
 {
+    $file = UploadedFile::findOrFail($fileId);
+    $this->ensureFileAccess($file);
     try {
-        $file = UploadedFile::findOrFail($fileId);
-        $filePath = storage_path('app/public/' . $file->path);
+        $filePath = Storage::disk('public')->path($file->path);
         
         if (!file_exists($filePath)) {
             throw new \Exception("Fichier non trouvé");
@@ -1053,7 +951,7 @@ public function processOcrForFile($fileId)
 public function batchProcessOcr(Request $request, $department)
 {
     try {
-        $query = UploadedFile::query();
+        $query = $this->accessibleFiles();
         
         if ($department !== 'all') {
             $query->where('department', $department);
@@ -1066,7 +964,7 @@ public function batchProcessOcr(Request $request, $department)
         
         foreach ($files as $file) {
             try {
-                $filePath = storage_path('app/public/' . $file->path);
+                $filePath = Storage::disk('public')->path($file->path);
                 $fileExtension = strtolower(pathinfo($file->path, PATHINFO_EXTENSION));
                 
                 if ($fileExtension === 'pdf') {
@@ -1111,6 +1009,7 @@ public function store(Request $request)
         'department' => 'required'
     ]);
 
+    abort_unless(auth()->user()->getAccessibleServices()->contains($request->department), 403);
     $file = $request->file('file');
     $originalName = $file->getClientOriginalName();
     $path = $file->store('pdfs', 'public'); // Stocke dans storage/app/public/pdfs

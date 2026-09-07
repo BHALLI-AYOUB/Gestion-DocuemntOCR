@@ -2,6 +2,7 @@ import '/node_modules/jquery-ui/dist/jquery-ui'
 
 document.addEventListener('DOMContentLoaded', function () {
     const form = document.getElementById('createEmployeeForm');
+    if (!form) return;
     const fields = form.querySelectorAll('input:not([id="fonction"], [id="solde_conge"], [id="responsable_hiarchique"], [id="directeur"], [id="service"], [id="password"], [id="password_confirmation"])');
     const passwordField = document.getElementById('password');
     const confirmPasswordField = document.getElementById('password_confirmation');
@@ -86,10 +87,10 @@ $(document).ready(function(){
     var directeurMap = {};
 
     // Populate the maps
-    responsables.forEach(function (responsable) {
+    (typeof responsables !== 'undefined' ? responsables : []).forEach(function (responsable) {
         responsableMap[responsable.matricule] = responsable.nom + ' ' + responsable.prénom;
     });
-    directeurs.forEach(function (directeur) {
+    (typeof directeurs !== 'undefined' ? directeurs : []).forEach(function (directeur) {
         directeurMap[directeur.matricule] = directeur.nom + ' ' + directeur.prénom;
     });
 

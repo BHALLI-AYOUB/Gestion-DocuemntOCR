@@ -1,14 +1,14 @@
 @extends('layouts.app')
 
 @section('content')
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+
+
 <!-- Bootstrap JS -->
-<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.bundle.min.js"></script>
+
 <!-- Toastr CSS -->
-<link href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" rel="stylesheet">
+
 <!-- Toastr JS -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+
 
 <div class="container mt-4">
     <div class="d-flex justify-content-between my-3">
@@ -21,7 +21,7 @@
             </button>
         </div>
     </div>
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
     <table id="tableId" class="table">
         <thead>
             <tr>
@@ -167,6 +167,7 @@
 </style>
 
 <script>
+document.addEventListener("DOMContentLoaded", function () {
     // Gérer le clic sur les boutons "Imprimer"
     document.querySelectorAll('.imprimer-btn').forEach(function(button) {
     button.addEventListener('click', function() {
@@ -177,7 +178,7 @@
         var repas = this.getAttribute('data-repas');
         var justificatif = this.getAttribute('data-justificatif');
         var piece = this.getAttribute('data-piece');
-        var logoUrl = "{{ asset('images/logosomasteel.png') }}";
+        var logoUrl = "{{ asset('images/alf-sahel-mark.svg') }}";
 
         var printWindow = window.open('', '_blank');
         printWindow.document.write('<html><head><title>Note de frais</title>');
@@ -210,9 +211,12 @@
             $(this).remove();
         });
 
+
+});
 </script>
 <script>
-    document.querySelector('.enregistrer-btn').addEventListener('click', function(event) {
+document.addEventListener("DOMContentLoaded", function () {
+    document.querySelector('.enregistrer-btn')?.addEventListener('click', function(event) {
         event.preventDefault();
         Swal.fire({
             title: 'Êtes-vous sûr ?',
@@ -222,7 +226,7 @@
             confirmButtonColor: '#3085d6',
             cancelButtonColor: '#d33',
             confirmButtonText: 'Oui, enregistrer!',
-            background: 'yellow',
+            background: '#ffffff',
         }).then((result) => {
             if (result.isConfirmed) {
                 document.getElementById('formNoteFrais').submit();
@@ -241,7 +245,7 @@
                 confirmButtonColor: '#3085d6',
                 cancelButtonColor: '#d33',
                 confirmButtonText: 'Oui, supprimer!',
-                background: 'yellow',
+                background: '#ffffff',
             }).then((result) => {
                 if (result.isConfirmed) {
                     this.closest('form').submit();
@@ -249,5 +253,7 @@
             });
         });
     });
+
+});
 </script>
 @endsection

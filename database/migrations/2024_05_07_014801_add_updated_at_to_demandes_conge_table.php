@@ -11,6 +11,7 @@ return new class extends Migration
      */
     public function up()
 {
+    if (Schema::hasColumn('demandes', 'updated_at')) { return; }
     Schema::table('demandes', function (Blueprint $table) {
         $table->timestamp('updated_at')->nullable();
     });

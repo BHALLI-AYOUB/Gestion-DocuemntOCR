@@ -24,7 +24,13 @@ class UserFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => fake()->name(),
+            'nom' => fake()->lastName(),
+            'prénom' => fake()->firstName(),
+            'matricule' => (string) fake()->unique()->numberBetween(100000, 999999),
+            'fonction' => fake()->jobTitle(),
+            'service' => 'administration_RH',
+            'type' => 'ouvrier',
+            'solde_conge' => fake()->numberBetween(10, 25),
             'email' => fake()->unique()->safeEmail(),
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
@@ -40,5 +46,15 @@ class UserFactory extends Factory
         return $this->state(fn (array $attributes) => [
             'email_verified_at' => null,
         ]);
+    }
+
+    public function rh(): static
+    {
+        return $this->state(fn () => ['type' => 'RH', 'service' => 'administration_RH']);
+    }
+
+    public function responsable(): static
+    {
+        return $this->state(fn () => ['type' => 'responsable']);
     }
 }

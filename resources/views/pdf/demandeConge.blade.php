@@ -39,7 +39,7 @@
                     <h2 class=""><u>Employé</u></h2>
                     <p><strong>Nom:</strong> {{ $pdfData['dcinfo']->nom }}</p>
                     <p><strong>Prénom:</strong> {{ $pdfData['dcinfo']->prénom }}</p>
-                    <p><strong>Solde congé restant:</strong> {{ $pdfData['dcinfo']->solde_rest}}</p>
+                    <p><strong>Solde congé restant:</strong> {{ $pdfData['dcinfo']->solde_conge}}</p>
                 </td>
                 <td class="w-50">
                     <h2 class=""><u>Demande Details</u></h2>
@@ -55,7 +55,7 @@
                 </td>
                 <td class="w-50">
                     <h2 class=""><u>Autre</u></h2>
-                    <p>{{ $pdfData['dcinfo']->autre }}</p>
+                    <p>{{ $pdfData['dcinfo']->Autre }}</p>
                 </td>
             </tr>
         </tbody>
@@ -75,7 +75,7 @@
             </tr>
             <tr>
                 <td  colspan="2"  class="text-center" style="padding-top: 10px;">
-                    <small>SomaSteel, Ressources Humain.</small>
+                    <small>{{ config('app.name') }} · Ressources humaines</small>
                 </td>
             </tr>
         </tfoot>
